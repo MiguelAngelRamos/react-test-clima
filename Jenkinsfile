@@ -20,7 +20,7 @@ pipeline {
         stage('Tests') {
             agent {
                 docker {
-                    image 'node:20-alpine'
+                    image 'node:24-alpine'
                     args '-u root:root --entrypoint=""'
                     label 'slave'
                     reuseNode false
@@ -41,7 +41,7 @@ pipeline {
         stage('Security — npm audit') {
             agent {
                 docker {
-                    image 'node:20-alpine'
+                    image 'node:24-alpine'
                     args '-u root:root --entrypoint=""'
                     label 'slave'
                     reuseNode false
